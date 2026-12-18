@@ -52,3 +52,13 @@ missing.
   NOTSTOCK-175.
 - **The owner's COM ports:** COM3 2.1", COM7 AMOLED 1.75, COM9 A4 1.32,
   COM13 / COM14 1.85.
+
+## Reminders for the owner
+
+- **ECU 4 rev b boards (JLC order SMT026121165602, 5 pcs, made
+  2026-12-18):** when the owner says the boards arrived, remind him at once
+  to rework the joints with a via in the pad before powering up, in the
+  order of the map `notstock-ecu4/docs/jlc/prepajeni_rev_b.png` (in the
+  notstock_work repository; red first: the 5 V buck U420 FB/SS/GND, R423,
+  C428, U2, U3, the fuses; power it the first time from a current-limited
+  supply and measure 5 V and 3.3 V), and send him that picture.
