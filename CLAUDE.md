@@ -53,6 +53,20 @@ missing.
 - **The owner's COM ports:** COM3 2.1", COM7 AMOLED 1.75, COM9 A4 1.32,
   COM13 / COM14 1.85.
 
+## Boards: before any order
+
+- No via in a solder pad (JLC, 2026-12-18: on ECU 4 rev b the solder ran
+  down them, 224 weak joints). Run
+  `python3 notstock-ecu4/tools/via_in_pad.py <board>.kicad_pcb` (in the
+  notstock_work repository) on every board before its factory files are
+  made: it must find 0. KiCad's DRC does not see it (the via and the pad
+  are one net). Fix with `notstock-ecu4/tools/via_out.py`, then route what
+  it took off, DRC 0 / 0 / 0, parity 0. The big thermal pads (vias meant)
+  and the Hellen-One modules' pads (their own boards in the merge) are left
+  out.
+- The routers (`grid_route.py`, `route_pcb.py`) keep vias out of SMD pads
+  since then; a new router or a copied project must do the same.
+
 ## Reminders for the owner
 
 - **ECU 4 rev b boards (JLC order SMT026121165602, 5 pcs, made
