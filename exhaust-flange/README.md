@@ -9,7 +9,9 @@ A4 sheets, with 100 mm bars to check the printer.
 fits. The holes and ports are the same as in that print.
 
 - The plate is full, without the gasket's cut-outs between the bolts, with
-  at least 6 mm of metal around every hole. Ten equal holes, four equal ports.
+  at least 6 mm of metal around every hole, but for the top edge: it is flush
+  with the flats of the gasket's ears (2.7 mm over R2 and R3), to keep clear of
+  the parts around. Ten equal holes, four equal ports.
   The EGR extension of the gasket's long slot stays solid.
 - `cad/inputs/gasket.jpg`: the photo. The tilt of the camera (about 9 deg)
   was taken out with the three equal ports and the equal bolt pitches.

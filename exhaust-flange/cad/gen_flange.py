@@ -8,7 +8,8 @@ ports). It scales the whole pattern; 93.0 is verified on paper.
 --hole and --wall (metal around a hole, at least) are real mm, not scaled.
 
 The flange is a full plate: no cut-outs between the bolts, ten equal holes,
-four equal ports. The EGR extension of the gasket's long slot stays solid.
+four equal ports. The top edge is flush with the flats of the gasket's ears, so
+--wall does not hold there. The EGR extension of the gasket's long slot stays solid.
 """
 import argparse
 import math
@@ -30,7 +31,8 @@ K = a.pitch / G.P
 q = G.PAR
 M = a.hole / 2 + a.wall
 R_BL, R_BR = 15.0, 42.0         # bottom corners, left and right
-REV = 'ověřeno na papíře'
+R_TL, R_TR = 10.0, 5.0          # top corners
+REV = 'díry a kanály ověřené na papíře'
 EST = ()                        # holes not verified yet, marked in the prints
 
 # The photo turned by 90 degrees: the length along X, the EGR end on the
@@ -40,7 +42,7 @@ OX = min(x for _, x, _ in raw) - M
 OY = min(y for _, _, y in raw) - M
 holes = [(n, x - OX, y - OY) for n, x, y in raw]
 LEN = max(x for _, x, _ in holes) + M
-WID = max(y for _, _, y in holes) + M
+WID = q['xf'] * K - OY          # flush with the flats over the top holes
 
 
 def T(p):
@@ -58,8 +60,8 @@ def poly(segs):
 
 
 B = math.tan(math.pi / 8)       # bulge of a quarter circle
-plate = [(R_BL, 0, 0), (LEN - R_BR, 0, B), (LEN, R_BR, 0), (LEN, WID - M, B),
-         (LEN - M, WID, 0), (M, WID, B), (0, WID - M, 0), (0, R_BL, B)]
+plate = [(R_BL, 0, 0), (LEN - R_BR, 0, B), (LEN, R_BR, 0), (LEN, WID - R_TR, B),
+         (LEN - R_TR, WID, 0), (R_TL, WID, B), (0, WID - R_TL, 0), (0, R_BL, B)]
 ports = [G.port(q, i) for i in (-1, 0, 1, 2)]
 
 doc = ezdxf.new('R2000')
@@ -126,6 +128,8 @@ for n, x, y in holes:
             va='bottom' if lo else 'top', fontsize=8)
 ax.text(LEN - 13, 13, 'R%.0f' % R_BR, color='r', ha='right', fontsize=9)
 ax.text(5.5, 4.5, 'R%.0f' % R_BL, color='r', fontsize=9)
+ax.text(-1, WID + 1, 'R%.0f' % R_TL, color='r', ha='right', fontsize=9)
+ax.text(LEN + 1, WID + 1, 'R%.0f' % R_TR, color='r', fontsize=9)
 ax.set_aspect('equal'); ax.axis('off')
 ax.set_title(a.name + ': příruba svodů, mm. Všech 10 děr ⌀%.1f. Čárkovaně obrys těsnění. '
              'Rozteč A = %.1f, %s.' % (a.hole, a.pitch, REV), fontsize=11)
