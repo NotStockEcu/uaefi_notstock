@@ -2,7 +2,8 @@
 
 The flange on the turbine outlet, for a 3" tube (76.2 mm outside) pressed to an
 oval. In `cad/out/`: `HX27-downpipe.dxf` is the cutting contour (mm, layer CUT),
-`HX27-downpipe.png` the drawing, `HX27-downpipe-A4.pdf` the 1:1 paper check.
+`HX27-downpipe.png` the drawing, `HX27-downpipe-photo.jpg` the contour over the
+three merged photos, `HX27-downpipe-A4.pdf` the 1:1 paper check.
 
 **Not released for cutting.** The scale comes from the photos only; print the
 PDF and lay it on the turbine housing first.
