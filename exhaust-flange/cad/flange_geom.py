@@ -18,16 +18,19 @@ PAR = dict(
     # right hole next to the long slot (R1): under the caliper in the photo;
     # 94.0 mm from R2, measured on the gasket (the photo gave 95.7)
     x6=30.8, y6=-60.71,
-    # top end: left hole, right (oblong) hole
-    x0=-19.75, y0=-156.35, x9=32.0, y9=-159.35, oblong=1.2,
+    # R4, estimate: the end was bent up in the photo (221.9 as seen there)
+    x10=31.0, y10=220.4,
+    # top end: left hole L0, right (oblong) hole R0. R0: 94.0 mm from R1,
+    # measured on the gasket. L0: about 61.5 mm from L1, measured
+    x0=-20.0, y0=-154.92, x9=30.8, y9=-155.72, oblong=1.2,
     # outline, left side
     rl=9.1, sx=-0.4, sy=12.2, rs=21.6, f1=10.0, xw=5.6, f2=10.0,
     # outline, right side
     xe=26.8, xf=39.5, re=11.0, f3=9.5, f4=18.8,
     # top end
-    r0=9.4, xs=-17.4, f5=8.5, f6=10.0, xc=31.3, yc=-160.0, rc=8.7, r9=12.2,
+    r0=9.4, xs=-17.4, f5=8.5, f6=10.0, xc=30.6, yc=-156.4, rc=8.7, r9=12.2,
     # long slot
-    xi=-11.2, yi=-113.5, ai=26.0, fi=6.0, yt=-161.2, rtl=11.5, rtr=6.5,
+    xi=-11.2, yi=-113.5, ai=26.0, fi=6.0, yt=-157.8, rtl=11.5, rtr=6.5,
 )
 
 
@@ -158,7 +161,7 @@ def outline(q):
           L(bx + br, by, 0, 1), ('X', (bx + br, g('y9') + 8)),
           C(g('x9'), g('y9'), g('r9')), (-1, f3, (xe + f3, g('y9') + 18)),
           L(xe, 0, 0, 1)]
-    ears = [(g('x6'), g('y6'))] + [(xr, g('yr') + P * k) for k in (0, 1, 2)]
+    ears = [(g('x6'), g('y6'))] + [(xr, g('yr') + P * k) for k in (0, 1)] + [(g('x10'), g('y10'))]
     for i, (xr, y) in enumerate(ears):
         it += [(-1, f3, (xe + f3, y - 18)), C(xr, y, re), ('X', (xf, y - 8)),
                L(xf, y, 0, 1), ('X', (xf, y + 8)), C(xr, y, re)]
@@ -207,5 +210,6 @@ def holes(q):
     o += [('L%d' % (i + 2), q['xl'], q['yl'] + P * i, q['d'], 0) for i in (-1, 0, 1, 2)]
     o += [('R0', q['x9'], q['y9'], q['dl'], q['oblong'])]
     o += [('R1', q['x6'], q['y6'], q['d'], 0)]
-    o += [('R%d' % (i + 2), q['xr'], q['yr'] + P * i, q['dl'] if i == 1 else q['d'], 0) for i in (0, 1, 2)]
+    o += [('R%d' % (i + 2), q['xr'], q['yr'] + P * i, q['dl'] if i == 1 else q['d'], 0) for i in (0, 1)]
+    o += [('R4', q['x10'], q['y10'], q['d'], 0)]
     return o

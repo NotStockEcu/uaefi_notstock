@@ -17,8 +17,10 @@ A4 sheets, with 100 mm bars to check the printer.
 - Paper check of the first print: L1 to L4, R2 and R3 fit, so the pitch of 93.0
   holds. R0, R1, L0 and R4 do not: the ends of the gasket were bent off the
   table in the photo.
-- R1 is corrected to the measured 94.0 mm from R2. R0, L0 and R4 still wait for
-  measured distances.
+- Corrected to distances measured on the gasket: R1 to R2 and R0 to R1 94.0 mm,
+  L0 to L1 about 61.5 mm.
+- R4 is an estimate (its end was lifted in the photo too): to be measured from
+  R3 and L4.
 
 ## Regenerate
 

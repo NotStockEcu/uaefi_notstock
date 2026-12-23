@@ -30,6 +30,8 @@ K = a.pitch / G.P
 q = G.PAR
 M = a.hole / 2 + a.wall
 R_BL, R_BR = 15.0, 42.0         # bottom corners, left and right
+REV = 'zkouška 2'
+EST = ('R4',)                   # holes not measured yet, marked in the prints
 
 # The photo turned by 90 degrees: the length along X, the EGR end on the
 # left; the origin in the bottom left corner of the plate.
@@ -120,13 +122,13 @@ for i in range(3):
     dim(c[i], c[i + 1], c[0][1] - 9, 'A = %.1f' % a.pitch)
 for n, x, y in holes:
     lo = n[0] == 'L'
-    ax.text(x, y + (a.hole / 2 + 1 if lo else -a.hole / 2 - 1), n, color='b', ha='center',
+    ax.text(x, y + (a.hole / 2 + 1 if lo else -a.hole / 2 - 1), n + (' ?' if n in EST else ''), color='b', ha='center',
             va='bottom' if lo else 'top', fontsize=8)
 ax.text(LEN - 13, 13, 'R%.0f' % R_BR, color='r', ha='right', fontsize=9)
 ax.text(5.5, 4.5, 'R%.0f' % R_BL, color='r', fontsize=9)
 ax.set_aspect('equal'); ax.axis('off')
 ax.set_title(a.name + ': příruba svodů, mm. Všech 10 děr ⌀%.1f. Čárkovaně obrys těsnění. '
-             'Rozteč A = %.1f je z fotky, NEOVĚŘENÁ (±1,5 %%).' % (a.hole, a.pitch), fontsize=11)
+             'Rozteč A = %.1f. %s, R4 je odhad.' % (a.hole, a.pitch, REV), fontsize=11)
 fig.savefig(os.path.join(a.out, a.name + '.png'), bbox_inches='tight')
 print('pitch %.2f  size %.1f x %.1f' % (a.pitch, LEN, WID))
 for h in holes:
@@ -157,7 +159,7 @@ def page(pdf, no, x0, x1):
     for n, x, y in holes:
         dr.plot([x - 8, x + 8], [y, y], 'b', lw=.3); dr.plot([x, x], [y - 8, y + 8], 'b', lw=.3)
         if x0 + 5 < x < x1 - 5:
-            dr.text(x + 6.5, y + 4, n, color='b', fontsize=8)
+            dr.text(x + 6.5, y + 4, n + (' ?' if n in EST else ''), color='b', fontsize=8)
     dr.plot([JOIN, JOIN], [y0, y1], 'r', lw=.5)
     for y in (12.0, WID - 12.0):
         dr.plot([JOIN - 6, JOIN + 6], [y, y], 'r', lw=.5)
@@ -172,12 +174,12 @@ def page(pdf, no, x0, x1):
     for t in range(0, 101, 10):
         bg.plot([20, 20 + (4 if t % 50 == 0 else 2)], [by + t] * 2, 'k', lw=.7)
     bg.text(16, by + 50, '100 mm', rotation=90, va='center', ha='center', fontsize=9)
-    bg.text(PW / 2, PH - 18, '%s, příruba svodů 1:1, list %d ze 2' % (a.name, no), ha='center', fontsize=13)
+    bg.text(PW / 2, PH - 18, '%s, příruba svodů 1:1, %s, list %d ze 2' % (a.name, REV, no), ha='center', fontsize=13)
     bg.text(PW / 2, PH - 26, 'Tisknout na šířku, skutečná velikost (100 %), ne „přizpůsobit stránce“.',
             ha='center', fontsize=10)
     bg.text(PW / 2, PH - 33, ('Odstřihnout podél červené čáry a přiložit na list 1, kroužky na sebe.' if no == 2
                               else 'Červená čára je spoj, list 2 se přiloží sem.')
-            + ' Čárkovaně obrys těsnění. Rozteč A = %.1f mm.' % a.pitch, ha='center', fontsize=10)
+            + ' Čárkovaně obrys těsnění. R4 je odhad.', ha='center', fontsize=10)
     pdf.savefig(fg); plt.close(fg)
 
 
