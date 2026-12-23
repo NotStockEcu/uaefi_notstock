@@ -15,9 +15,9 @@ PAR = dict(
     w=29.8, h=53.0,
     # bolt holes: left row on the port axes, right row between the ports
     xl=-30.5, yl=0.35, xr=31.3, yr=34.3, d=10.9, dl=8.5,
-    # right hole next to the long slot: under the caliper in the photo, fitted
-    # to the visible bottom of the hole and to the edge of the ear
-    x6=30.8, y6=-62.4,
+    # right hole next to the long slot (R1): under the caliper in the photo;
+    # 94.0 mm from R2, measured on the gasket (the photo gave 95.7)
+    x6=30.8, y6=-60.71,
     # top end: left hole, right (oblong) hole
     x0=-19.75, y0=-156.35, x9=32.0, y9=-159.35, oblong=1.2,
     # outline, left side

@@ -14,8 +14,11 @@ A4 sheets, with 100 mm bars to check the printer.
   was taken out with the three equal ports and the equal bolt pitches.
 - The caliper scale in the photo lies above the gasket, by an unknown height.
   It gives a port pitch of 92 to 94.5 mm; 93.0 is used until it is measured.
-- Hole R1 was under the caliper jaw: its place is fitted to the visible bottom
-  of the hole and to the edge of the ear.
+- Paper check of the first print: L1 to L4, R2 and R3 fit, so the pitch of 93.0
+  holds. R0, R1, L0 and R4 do not: the ends of the gasket were bent off the
+  table in the photo.
+- R1 is corrected to the measured 94.0 mm from R2. R0, L0 and R4 still wait for
+  measured distances.
 
 ## Regenerate
 
