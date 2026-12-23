@@ -5,8 +5,8 @@ oval. In `cad/out/`: `HX27-downpipe.dxf` is the cutting contour (mm, layer CUT),
 `HX27-downpipe.png` the drawing, `HX27-downpipe-photo.jpg` the contour over the
 three merged photos, `HX27-downpipe-A4.pdf` the 1:1 paper check.
 
-**Not released for cutting.** The scale comes from the photos only; print the
-PDF and lay it on the turbine housing first.
+**Verified on paper:** the owner laid the 1:1 print on the turbine housing and it
+fits. The DXF has the same contour as that print.
 
 - `cad/inputs/view1..3.jpg`: the photos. The three views were matched on the
   texture of the machined face (0.5 px rms) and rectified together. The scale is

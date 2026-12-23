@@ -31,7 +31,7 @@ ap.add_argument('--name', default='HX27-downpipe')
 ap.add_argument('--out', default=os.path.join(HERE, 'out'))
 a = ap.parse_args()
 K = a.scale
-REV = 'zkouška 1, měřítko z fotky NEOVĚŘENÉ'
+REV = 'ověřeno na papíře'
 
 # M8 threads in the turbine housing, from three photos
 BOLT = dict(A=(-57.75, -12.75), B=(14.15, -28.8), C=(66.2, 25.93), D=(-8.35, 45.17))
@@ -141,7 +141,7 @@ ax.text(OVAL_C[0] * K + 3, -OVAL_C[1] * K - 9, 'ovál trubky %.1f × %.1f\nvýř
 ax.text(FLAP[0] * K, -FLAP[1] * K - 9, 'klapka WG', color='0.45', ha='center', fontsize=9)
 ax.set_aspect('equal'); ax.axis('off')
 ax.set_title('%s: příruba na výstup turbíny, mm. Díry 4× ⌀%.1f (M8). Celkem %.1f × %.1f.\n'
-             'Pohled od svodu na turbo. Čárkovaně otvor v odlitku. %s.' % (a.name, a.hole, X1 - X0, Y1 - Y0, REV), fontsize=11)
+             'Pohled od svodu na turbo. Čárkovaně otvor v odlitku, %s.' % (a.name, a.hole, X1 - X0, Y1 - Y0, REV), fontsize=11)
 fig.savefig(os.path.join(a.out, a.name + '.png'), bbox_inches='tight')
 
 PW, PH = 297.0, 210.0
