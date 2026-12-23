@@ -4,7 +4,7 @@ laser and a dimensioned picture. Needs ezdxf and matplotlib.
     python gen_flange.py [--pitch 93.0] [--hole 10.8] [--wall 6.0]
 
 --pitch is the real port pitch in mm (centre to centre of two neighbouring
-ports). It scales the whole pattern; the photo alone gives it to about 1.5 %.
+ports). It scales the whole pattern; 93.0 is verified on paper.
 --hole and --wall (metal around a hole, at least) are real mm, not scaled.
 
 The flange is a full plate: no cut-outs between the bolts, ten equal holes,
@@ -30,8 +30,8 @@ K = a.pitch / G.P
 q = G.PAR
 M = a.hole / 2 + a.wall
 R_BL, R_BR = 15.0, 42.0         # bottom corners, left and right
-REV = 'zkouška 2'
-EST = ('R4',)                   # holes not measured yet, marked in the prints
+REV = 'ověřeno na papíře'
+EST = ()                        # holes not verified yet, marked in the prints
 
 # The photo turned by 90 degrees: the length along X, the EGR end on the
 # left; the origin in the bottom left corner of the plate.
@@ -128,7 +128,7 @@ ax.text(LEN - 13, 13, 'R%.0f' % R_BR, color='r', ha='right', fontsize=9)
 ax.text(5.5, 4.5, 'R%.0f' % R_BL, color='r', fontsize=9)
 ax.set_aspect('equal'); ax.axis('off')
 ax.set_title(a.name + ': příruba svodů, mm. Všech 10 děr ⌀%.1f. Čárkovaně obrys těsnění. '
-             'Rozteč A = %.1f. %s, R4 je odhad.' % (a.hole, a.pitch, REV), fontsize=11)
+             'Rozteč A = %.1f, %s.' % (a.hole, a.pitch, REV), fontsize=11)
 fig.savefig(os.path.join(a.out, a.name + '.png'), bbox_inches='tight')
 print('pitch %.2f  size %.1f x %.1f' % (a.pitch, LEN, WID))
 for h in holes:
@@ -179,7 +179,7 @@ def page(pdf, no, x0, x1):
             ha='center', fontsize=10)
     bg.text(PW / 2, PH - 33, ('Odstřihnout podél červené čáry a přiložit na list 1, kroužky na sebe.' if no == 2
                               else 'Červená čára je spoj, list 2 se přiloží sem.')
-            + ' Čárkovaně obrys těsnění. R4 je odhad.', ha='center', fontsize=10)
+            + ' Čárkovaně obrys těsnění.', ha='center', fontsize=10)
     pdf.savefig(fg); plt.close(fg)
 
 

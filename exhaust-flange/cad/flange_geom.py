@@ -18,7 +18,7 @@ PAR = dict(
     # right hole next to the long slot (R1): under the caliper in the photo;
     # 94.0 mm from R2, measured on the gasket (the photo gave 95.7)
     x6=30.8, y6=-60.71,
-    # R4, estimate: the end was bent up in the photo (221.9 as seen there)
+    # R4: from the photo, corrected for the lifted end, verified on paper
     x10=31.0, y10=220.4,
     # top end: left hole L0, right (oblong) hole R0. R0: 94.0 mm from R1,
     # measured on the gasket. L0: about 61.5 mm from L1, measured
