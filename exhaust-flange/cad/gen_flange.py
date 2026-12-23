@@ -23,7 +23,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--pitch', type=float, default=93.0)
 ap.add_argument('--hole', type=float, default=10.8)
 ap.add_argument('--wall', type=float, default=6.0)
-ap.add_argument('--name', default='C20LET')
+ap.add_argument('--name', default='Z20LET')
 ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'))
 a = ap.parse_args()
 K = a.pitch / G.P

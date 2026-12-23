@@ -1,8 +1,8 @@
-# Exhaust flange C20LET, from a gasket photo
+# Exhaust flange Z20LET, from a gasket photo
 
-`cad/out/C20LET.dxf` is the cutting contour (mm, layer CUT, closed polylines
-with true arcs, circles), `cad/out/C20LET.png` the same with dimensions; the
-gasket is dashed there. `cad/out/C20LET-A4.pdf` is the 1:1 paper check on two
+`cad/out/Z20LET.dxf` is the cutting contour (mm, layer CUT, closed polylines
+with true arcs, circles), `cad/out/Z20LET.png` the same with dimensions; the
+gasket is dashed there. `cad/out/Z20LET-A4.pdf` is the 1:1 paper check on two
 A4 sheets, with 100 mm bars to check the printer.
 
 **Not released for cutting.** The scale comes from the photo only.
