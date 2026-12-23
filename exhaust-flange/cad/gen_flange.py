@@ -131,3 +131,57 @@ fig.savefig(os.path.join(a.out, a.name + '.png'), bbox_inches='tight')
 print('pitch %.2f  size %.1f x %.1f' % (a.pitch, LEN, WID))
 for h in holes:
     print('%s  x %.2f  y %.2f' % h)
+
+# ---- 1:1 paper check: two A4 pages, joined between ports 2 and 3 ----
+from matplotlib.backends.backend_pdf import PdfPages
+
+plt.rcParams['pdf.fonttype'] = 42
+PW, PH, LAP = 297.0, 210.0, 10.0
+JOIN = (c[1][0] + c[2][0]) / 2
+YB = 62.0                       # bottom of the plate on the paper
+
+
+def page(pdf, no, x0, x1):
+    fg = plt.figure(figsize=(PW / 25.4, PH / 25.4))
+    bg = fg.add_axes([0, 0, 1, 1]); bg.set_xlim(0, PW); bg.set_ylim(0, PH); bg.axis('off')
+    left = (PW - (x1 - x0)) / 2
+    y0, y1 = -4.0, WID + 4.0
+    dr = fg.add_axes([left / PW, (YB + y0) / PH, (x1 - x0) / PW, (y1 - y0) / PH])
+    dr.set_xlim(x0, x1); dr.set_ylim(y0, y1); dr.axis('off')
+    for s in (G.outline(q), G.slot(q)):
+        p = [T(z) for z in G.sample(s, 0.1)]
+        dr.plot(*zip(*(p + p[:1])), color='0.55', lw=.5, ls=(0, (6, 4)))
+    for e in ezdxf.readfile(os.path.join(a.out, a.name + '.dxf')).modelspace():
+        p = [(v.x, v.y) for v in path.make_path(e).flattening(0.01)]
+        dr.plot(*zip(*p), 'k', lw=.7)
+    for n, x, y in holes:
+        dr.plot([x - 8, x + 8], [y, y], 'b', lw=.3); dr.plot([x, x], [y - 8, y + 8], 'b', lw=.3)
+        if x0 + 5 < x < x1 - 5:
+            dr.text(x + 6.5, y + 4, n, color='b', fontsize=8)
+    dr.plot([JOIN, JOIN], [y0, y1], 'r', lw=.5)
+    for y in (12.0, WID - 12.0):
+        dr.plot([JOIN - 6, JOIN + 6], [y, y], 'r', lw=.5)
+        dr.add_patch(plt.Circle((JOIN, y), 3, fill=False, ec='r', lw=.5))
+    # scale check
+    bx, by = 60.0, 22.0
+    bg.plot([bx, bx + 100], [by, by], 'k', lw=.7)
+    for t in range(0, 101, 10):
+        bg.plot([bx + t] * 2, [by, by + (4 if t % 50 == 0 else 2)], 'k', lw=.7)
+    bg.text(bx + 50, by - 5, 'kontrola tisku: přesně 100 mm', ha='center', fontsize=9)
+    bg.plot([20, 20], [by, by + 100], 'k', lw=.7)
+    for t in range(0, 101, 10):
+        bg.plot([20, 20 + (4 if t % 50 == 0 else 2)], [by + t] * 2, 'k', lw=.7)
+    bg.text(16, by + 50, '100 mm', rotation=90, va='center', ha='center', fontsize=9)
+    bg.text(PW / 2, PH - 18, '%s, příruba svodů 1:1, list %d ze 2' % (a.name, no), ha='center', fontsize=13)
+    bg.text(PW / 2, PH - 26, 'Tisknout na šířku, skutečná velikost (100 %), ne „přizpůsobit stránce“.',
+            ha='center', fontsize=10)
+    bg.text(PW / 2, PH - 33, ('Odstřihnout podél červené čáry a přiložit na list 1, kroužky na sebe.' if no == 2
+                              else 'Červená čára je spoj, list 2 se přiloží sem.')
+            + ' Čárkovaně obrys těsnění. Rozteč A = %.1f mm.' % a.pitch, ha='center', fontsize=10)
+    pdf.savefig(fg); plt.close(fg)
+
+
+with PdfPages(os.path.join(a.out, a.name + '-A4.pdf')) as pdf:
+    page(pdf, 1, -1.0, JOIN + LAP)
+    page(pdf, 2, JOIN - LAP, LEN + 1.0)
+print('A4 join at x = %.2f' % JOIN)
